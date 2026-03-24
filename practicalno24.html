@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="description" content="SecureBank - Secure Online Banking Platform" />
+  <title>SecureBank - Online Banking</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Login Section -->
+  <div id="loginSection" class="auth-container active">
+    <div class="auth-wrapper">
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="bank-logo">🏦</div>
+          <h1>SecureBank Online</h1>
+          <p class="subtitle">Secure Banking Platform</p>
+        </div>
+
+        <div id="loginAlert" class="alert alert-hidden"></div>
+
+        <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="accountNumber" class="form-label">Account Number</label>
+            <div class="input-wrapper">
+              <span class="input-icon">👤</span>
+              <input
+                type="text"
+                id="accountNumber"
+                name="accountNumber"
+                class="form-input"
+                placeholder="Enter your 10-digit account number"
+                required
+                autocomplete="off"
+              />
+            </div>
+            <small class="form-hint">Enter your 10-digit account number</small>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword" class="form-label">Password</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🔒</span>
+              <input
+                type="password"
+                id="loginPassword"
+                name="password"
+                class="form-input"
+                placeholder="Enter your password"
+                required
+                autocomplete="off"
+              />
+            </div>
+            <small class="form-hint">Use a strong password</small>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <input
+              type="checkbox"
+              id="rememberMe"
+              name="rememberMe"
+              class="form-checkbox"
+            />
+            <label for="rememberMe" class="checkbox-label">
+              Remember my account number
+            </label>
+          </div>
+
+          <button type="submit" id="loginBtn" class="btn btn-primary btn-login">
+            Login to Your Account
+          </button>
+        </form>
+
+        <div class="auth-links">
+          <a href="javascript:void(0)" onclick="showForgotPassword()" class="link">
+            Forgot Password?
+          </a>
+          <span class="separator">•</span>
+          <a href="javascript:void(0)" onclick="showSignUp()" class="link">
+            Open New Account
+          </a>
+          <span class="separator">•</span>
+          <a href="javascript:void(0)" class="link">Help & Support</a>
+        </div>
+
+        <div class="security-info">
+          <p class="security-text">
+            🔒 Your data is encrypted and secure. We use bank-grade encryption.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Section -->
+  <div id="dashboardSection" class="dashboard-container hidden">
+    <div class="dashboard-header">
+      <div class="header-content">
+        <h1 id="welcomeMessage">Welcome</h1>
+        <p class="header-subtitle" id="accountInfo">Account: ****</p>
+      </div>
+      <button onclick="handleLogout()" class="btn btn-secondary btn-logout">
+        Logout
+      </button>
+    </div>
+
+    <div class="dashboard-main">
+      <div id="profileAlert" class="alert alert-hidden"></div>
+
+      <!-- View Mode -->
+      <div id="viewModeContainer" class="profile-card">
+        <div class="card-header">
+          <h2>Your Profile Information</h2>
+          <button
+            onclick="enterEditMode()"
+            class="btn btn-primary btn-edit"
+          >
+            ✏️ Edit Profile
+          </button>
+        </div>
+
+        <div class="profile-grid">
+          <div class="profile-item">
+            <label>Full Name</label>
+            <span class="profile-value" id="displayFullName">-</span>
+          </div>
+
+          <div class="profile-item">
+            <label>Email Address</label>
+            <span class="profile-value" id="displayEmail">-</span>
+          </div>
+
+          <div class="profile-item">
+            <label>Phone Number</label>
+            <span class="profile-value" id="displayPhone">-</span>
+          </div>
+
+          <div class="profile-item">
+            <label>Date of Birth</label>
+            <span class="profile-value" id="displayDOB">-</span>
+          </div>
+
+          <div class="profile-item">
+            <label>Street Address</label>
+            <span class="profile-value" id="displayAddress">-</span>
+          </div>
+
+          <div class="profile-item">
+            <label>City</label>
+            <span class="profile-value" id="displayCity">-</span>
+          </div>
+
+          <div class="profile-item">
+            <label>Postal Code</label>
+            <span class="profile-value" id="displayPostalCode">-</span>
+          </div>
+
+          <div class="profile-item">
+            <label>Account Type</label>
+            <span class="profile-value profile-value-highlight" id="displayAccountType">-</span>
+          </div>
+
+          <div class="profile-item">
+            <label>Account Created</label>
+            <span class="profile-value" id="displayCreatedDate">-</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Edit Mode -->
+      <div id="editModeContainer" class="profile-card edit-mode hidden">
+        <div class="card-header">
+          <h2>Edit Your Information</h2>
+        </div>
+
+        <form id="editForm" class="edit-form" onsubmit="handleUpdateProfile(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editFullName" class="form-label">Full Name</label>
+              <input
+                type="text"
+                id="editFullName"
+                name="fullName"
+                class="form-input"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="editEmail" class="form-label">Email Address</label>
+              <input
+                type="email"
+                id="editEmail"
+                name="email"
+                class="form-input"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editPhone" class="form-label">Phone Number</label>
+              <input
+                type="tel"
+                id="editPhone"
+                name="phoneNumber"
+                class="form-input"
+                placeholder="+1-555-0000"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="editDOB" class="form-label">Date of Birth</label>
+              <input
+                type="date"
+                id="editDOB"
+                name="dateOfBirth"
+                class="form-input"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editAddress" class="form-label">Street Address</label>
+              <input
+                type="text"
+                id="editAddress"
+                name="address"
+                class="form-input"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="editCity" class="form-label">City</label>
+              <input
+                type="text"
+                id="editCity"
+                name="city"
+                class="form-input"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editPostalCode" class="form-label">Postal Code</label>
+              <input
+                type="text"
+                id="editPostalCode"
+                name="postalCode"
+                class="form-input"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="saveBtn" class="btn btn-primary btn-save">
+              💾 Save Changes
+            </button>
+            <button
+              type="button"
+              onclick="exitEditMode()"
+              class="btn btn-secondary"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
